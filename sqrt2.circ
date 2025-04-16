@@ -374,9 +374,6 @@
     <comp lib="0" loc="(550,730)" name="Transmission Gate">
       <a name="width" val="16"/>
     </comp>
-    <comp lib="0" loc="(560,900)" name="Transmission Gate">
-      <a name="width" val="16"/>
-    </comp>
     <comp lib="0" loc="(590,510)" name="Transmission Gate">
       <a name="facing" val="north"/>
       <a name="width" val="16"/>
@@ -454,9 +451,6 @@
     </comp>
     <comp lib="1" loc="(480,690)" name="NOT Gate"/>
     <comp lib="1" loc="(530,1010)" name="NOT Gate"/>
-    <comp lib="1" loc="(540,870)" name="NOT Gate">
-      <a name="facing" val="south"/>
-    </comp>
     <comp lib="1" loc="(620,530)" name="NOT Gate">
       <a name="facing" val="west"/>
     </comp>
@@ -698,7 +692,7 @@
     <wire from="(2770,710)" to="(2990,710)"/>
     <wire from="(2780,690)" to="(2780,1010)"/>
     <wire from="(2790,670)" to="(2790,1020)"/>
-    <wire from="(290,660)" to="(360,660)"/>
+    <wire from="(290,660)" to="(440,660)"/>
     <wire from="(3010,700)" to="(3100,700)"/>
     <wire from="(3010,740)" to="(3100,740)"/>
     <wire from="(3080,720)" to="(3100,720)"/>
@@ -711,9 +705,6 @@
     <wire from="(3370,770)" to="(3410,770)"/>
     <wire from="(3390,700)" to="(3480,700)"/>
     <wire from="(3410,620)" to="(3410,770)"/>
-    <wire from="(360,660)" to="(360,860)"/>
-    <wire from="(360,660)" to="(440,660)"/>
-    <wire from="(360,860)" to="(510,860)"/>
     <wire from="(440,660)" to="(440,690)"/>
     <wire from="(440,660)" to="(530,660)"/>
     <wire from="(440,690)" to="(450,690)"/>
@@ -724,23 +715,15 @@
     <wire from="(490,500)" to="(490,530)"/>
     <wire from="(490,500)" to="(660,500)"/>
     <wire from="(490,530)" to="(570,530)"/>
-    <wire from="(490,900)" to="(520,900)"/>
+    <wire from="(490,900)" to="(590,900)"/>
     <wire from="(500,690)" to="(500,770)"/>
     <wire from="(500,690)" to="(640,690)"/>
     <wire from="(500,770)" to="(530,770)"/>
-    <wire from="(510,820)" to="(510,860)"/>
-    <wire from="(510,820)" to="(540,820)"/>
-    <wire from="(510,860)" to="(510,960)"/>
-    <wire from="(510,960)" to="(540,960)"/>
     <wire from="(530,1010)" to="(610,1010)"/>
     <wire from="(530,660)" to="(530,710)"/>
     <wire from="(530,660)" to="(570,660)"/>
     <wire from="(530,750)" to="(530,770)"/>
-    <wire from="(540,820)" to="(540,840)"/>
-    <wire from="(540,870)" to="(540,880)"/>
-    <wire from="(540,920)" to="(540,960)"/>
     <wire from="(550,730)" to="(590,730)"/>
-    <wire from="(560,900)" to="(590,900)"/>
     <wire from="(590,110)" to="(590,370)"/>
     <wire from="(590,370)" to="(960,370)"/>
     <wire from="(590,400)" to="(590,510)"/>
