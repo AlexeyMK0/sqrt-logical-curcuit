@@ -22,3 +22,6 @@
 !.github/
 !.github/workflows/
 !.github/workflows/classroom.yml
+
+# Do not ignore AdditonalCircuits
+!AdditonalCircuits/*
