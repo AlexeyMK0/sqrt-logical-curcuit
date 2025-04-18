@@ -21,9 +21,7 @@ module sqrt2_tb;
 	assign io_data_wire = io_data;
 
 	sqrt2 sq(.IO_DATA(io_data_wire), .CLK(CLK), .ENABLE(ENABLE), .IS_NAN(IS_NAN), .IS_NINF(IS_NINF), .IS_PINF(IS_PINF), .RESULT(RESULT));
-	// IsInf is_inf(.bits(io_data), .res(IS_PINF));
 	initial begin
-		// io_data = 'hzzzz;
 		$readmemh("input.txt", input_data);
 		$readmemh("output.txt", expected_result);
 		CLK = 0;
@@ -52,52 +50,11 @@ module sqrt2_tb;
 			end
 		end
 		$display("total errors: %d", WA_cnt);
-		// $display("RESULT is %h", io_data_wire);
-		// #1;
-		// if (CLK) begin
-		// 	#1;
-		// end
-		// ENABLE = 0;
-		// io_data = 'h0022;
-		// ENABLE = 1;
-		// #2;
-		// io_data = 'hzzzz;
-		// while (~RESULT) begin
-		// 	#1;
-		// end
-		// $display("RESULT is %h", io_data_wire);
 		$finish;
-		// CLK = 0;
-		// ENABLE = 1;
-		// $display("initial io_data = %d", io_data);
-		// // fd = $fopen("sqrt2_log.csv", "w");
-		// // ...		
-		// #2;
-		// // io_data = 'h7c00;
-		// #3
-		// $display("IS_NAN = %b", IS_NAN);
-        // // $fclose(fd);
-        // $finish;
 	end
 
 	always #1 begin
 		CLK = ~CLK;
-		// $display("time: %t", $time);
 	end
-	always @(CLK) begin
-		// $display("CLK -- %d", CLK);
-	end
-	always @(IS_NAN) begin
-		// $display("Time: %t -- IS_NAN = %b", $time, IS_NAN);
-	end
-	always @(RESULT) begin
-		// $display("Time: %t -- RESULT = %b", $time, RESULT);
-	end
-	always @(io_data) begin
-		// $display("Time: %t -- io_data = %h", $time, io_data);
-	end
-	// always @(CLK) begin
-    //     $fstrobe(fd, "%d\t%b", $time, CLK);
-    // end
 
 endmodule

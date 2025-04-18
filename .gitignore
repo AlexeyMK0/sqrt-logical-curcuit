@@ -25,3 +25,7 @@
 
 # Do not ignore AdditonalCircuits
 !AdditonalCircuits/*
+
+# Do not ignore TestFiles
+!input.txt
+!output.txt
