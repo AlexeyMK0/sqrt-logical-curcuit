@@ -29,3 +29,4 @@
 # Do not ignore TestFiles
 !input.txt
 !output.txt
+!test.txt

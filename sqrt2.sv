@@ -41,16 +41,16 @@ module sqrt2(
     reg is_nan;
     always @(posedge ENABLE) begin
         result_num = 'hzzzz;
-        cnt = 0;
-        iter_cnt = 0;
+        cnt         = 0;
+        iter_cnt    = 0;
         end_of_calc = 0;
-        is_norm = 0;
-        input_num = IO_DATA;
-        exp  = 0;
-        exp[4:0]  = IO_DATA[14:10];
-        sign      = IO_DATA[15];
-        mant = 0;
-        mant[9:0] = IO_DATA[9:0];
+        is_norm     = 0;
+        input_num   = IO_DATA;
+        exp         = 0;
+        exp[4:0]    = IO_DATA[14:10];
+        sign        = IO_DATA[15];
+        mant        = 0;
+        mant[9:0]   = IO_DATA[9:0];
         isNull = IO_DATA[14:0] == 0;
         isNeg = (~isNull) && (sign == 1);
         is_inf = ((exp == 'h1f) && (mant == 0));
@@ -70,6 +70,7 @@ module sqrt2(
                 result_num = 'hfe00;
             end else if (isNan) begin
                 result_num = input_num;
+                // making nan quiet
                 result_num[9] = 1;
             end else begin
                 result_num = input_num;
@@ -77,24 +78,23 @@ module sqrt2(
         end
     end
 
+    reg is_even;
     always @(posedge CLK) begin
         if (~isOk) begin
             if (~is_first_tick) begin
             end
         end else if (is_first_tick) begin
-            
         end else if (~is_norm) begin
             if (mant[10]) begin
                 if (exp[0] == 0) begin
                     mant = mant << 1;
                 end
                 if (exp < 'hf) begin
-                    exp = 'hf - (('hf - exp) >> 1) + ~exp[0];
-
+                    is_even = (exp[0] == 0);
+                    exp = 'hf - (('hf - exp) >> 1) - is_even;
                 end else begin
                     exp = 'hf + ((exp - 'hf) >> 1);
                 end
-
                 is_norm = 1;
             end else begin
                 mant = mant << 1;

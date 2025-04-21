@@ -13,24 +13,30 @@ module sqrt2_tb;
 	wire RESULT;
 	integer i;
 	integer WA_cnt;
-	reg [15:0] input_data [0:10];
-	// {'h3c00, 'h3c01, 'h6c04, 'h68ff, 'h00ff, 'h1234, 'h0022, 'h8000, 'h0000, 'h7d30, 'h7c00};
-	reg [15:0] expected_result [0:10];
-	// {'h3c00, 'h3c00, 'h5401, 'h5252, 'h1bfb, 'h270b, 'h15d4, 'h8000, 'h0000, 'h7f30, 'h7c00};
+	integer fd_input;
+	integer fd_output;
+	reg[15:0] input_data;
+	reg[15:0] expected_result;
+	
+	reg [255:0] input_string;
 
 	assign io_data_wire = io_data;
 
 	sqrt2 sq(.IO_DATA(io_data_wire), .CLK(CLK), .ENABLE(ENABLE), .IS_NAN(IS_NAN), .IS_NINF(IS_NINF), .IS_PINF(IS_PINF), .RESULT(RESULT));
 	initial begin
-		$readmemh("input.txt", input_data);
-		$readmemh("output.txt", expected_result);
 		CLK = 0;
 		ENABLE = 0;
 		WA_cnt = 0;
+		fd_input = $fopen("test.txt", "r");
 		$display("Test\tInput\tExpected\tReal");
-		for (i = 0; i < 11; i = i + 1) begin
+		i = 0;
+		while (!$feof(fd_input) && i < 30000 && WA_cnt < 20) begin
+			$fgets(input_string, fd_input);
+			// $display("input_string is: %s", input_string);
+			$sscanf(input_string, "%h %h", input_data, expected_result);
+			io_data = input_data;
 			ENABLE = 1;
-			io_data = input_data[i];
+			// io_data = input_data[i];
 			#1;
 			// clk 1
 			#1;
@@ -39,8 +45,8 @@ module sqrt2_tb;
 			while (~RESULT) begin
 				#1;
 			end
-			$display("%0d\t%h\t%h\t\t%h", i, input_data[i], expected_result[i], io_data_wire);
-			if (io_data_wire != expected_result[i]) begin
+			if (io_data_wire != expected_result) begin
+				$display("%0d\t%h\t%h\t\t%h", i, input_data, expected_result, io_data_wire);
 				$display("WA!!!");
 				WA_cnt = WA_cnt + 1;
 			end
@@ -48,8 +54,11 @@ module sqrt2_tb;
 			if (CLK) begin
 				#1;
 			end
+			i = i + 1;
 		end
+		$display("total tests: %d", i);
 		$display("total errors: %d", WA_cnt);
+
 		$finish;
 	end
 
